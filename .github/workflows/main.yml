@@ -9,6 +9,8 @@ jobs:
     steps:
       - name: Checkout clap-wrapper
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Clone CLAP SDK
         run: git clone --depth 1 https://github.com clap-sdk
@@ -17,7 +19,7 @@ jobs:
         run: git clone --recursive --depth 1 https://github.com vst3-sdk
 
       - name: Configure CMake
-        run: cmake -B build -DCLAP_SDK_ROOT=clap-sdk -DVST3_SDK_ROOT=vst3-sdk
+        run: cmake -B build -DCLAP_SDK_ROOT=clap-sdk -DVST3_SDK_ROOT=vst3-sdk -DCLAP_WRAPPER_OUTPUT_NAME="clap-wrapper"
 
       - name: Build Release
         run: cmake --build build --config Release
@@ -26,4 +28,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: clap-wrapper-vst3-win
-          path: build/VST3/Release/*.vst3
+          path: build/**/*.vst3
