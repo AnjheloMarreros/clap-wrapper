@@ -1,0 +1,29 @@
+name: Build CLAP Wrapper VST3
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout clap-wrapper
+        uses: actions/checkout@v4
+
+      - name: Clone CLAP SDK
+        run: git clone --depth 1 https://github.com clap-sdk
+
+      - name: Clone VST3 SDK
+        run: git clone --recursive --depth 1 https://github.com vst3-sdk
+
+      - name: Configure CMake
+        run: cmake -B build -DCLAP_SDK_ROOT=clap-sdk -DVST3_SDK_ROOT=vst3-sdk
+
+      - name: Build Release
+        run: cmake --build build --config Release
+
+      - name: Upload VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: clap-wrapper-vst3-win
+          path: build/VST3/Release/*.vst3
