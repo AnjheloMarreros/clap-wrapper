@@ -12,11 +12,18 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Clone CLAP SDK
-        run: git clone --depth 1 https://github.com clap-sdk
+      - name: Checkout CLAP SDK
+        uses: actions/checkout@v4
+        with:
+          repository: free-audio/clap
+          path: clap-sdk
 
-      - name: Clone VST3 SDK
-        run: git clone --recursive --depth 1 https://github.com vst3-sdk
+      - name: Checkout VST3 SDK
+        uses: actions/checkout@v4
+        with:
+          repository: steinbergmedia/vst3sdk
+          path: vst3-sdk
+          submodules: recursive
 
       - name: Configure CMake
         run: cmake -B build -DCLAP_SDK_ROOT=clap-sdk -DVST3_SDK_ROOT=vst3-sdk -DCLAP_WRAPPER_OUTPUT_NAME="clap-wrapper"
